@@ -2,7 +2,7 @@
 import { Font } from "astro:assets";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { book, site } from "../content/site";
+import { site } from "../content/site";
 import "../styles/global.css";
 
 interface Props {
@@ -34,13 +34,14 @@ const {
 
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// public/social-card.jpg: her name and title beside her book, in this site's
-// colours and type.
-const ogImage = image ?? new URL("/social-card.jpg", Astro.site).href;
+// public/social-card-2.jpg: her name and title beside her portrait, in this
+// site's colours and type. A new file name each time the card changes, since
+// apps cache link previews.
+const ogImage = image ?? new URL("/social-card-2.jpg", Astro.site).href;
 const ogImageAlt =
   image
     ? (imageAlt ?? "")
-    : `Deissy Olarte, teóloga, investigadora y conferencista internacional, junto a su libro «${book.title}»`;
+    : "Retrato de Deissy Olarte junto a su nombre: teóloga, investigadora y conferencista internacional";
 ---
 
 <html lang="es">

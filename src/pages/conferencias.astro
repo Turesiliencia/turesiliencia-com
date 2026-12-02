@@ -3,7 +3,9 @@
 // and administrations: her lines of talks, the formats and how to ask for a
 // proposal (src/content/talks.ts). Her workshops, once on /servicios/, are
 // one of the formats.
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import onStage from "../assets/deissy-olarte-conferencia.jpg";
 import { complementary, formats, proposalHref, talks } from "../content/talks";
 import { site } from "../content/site";
 import { person } from "../lib/schema";
@@ -26,16 +28,26 @@ const jsonLd = {
 
 <BaseLayout title="Conferencias" description={description} jsonLd={jsonLd} current="/conferencias/">
   <section class="intro">
-    <p class="label">Conferencias</p>
-    <h1 class="title">Pensamiento para comprender lo que nos transforma</h1>
-    <p class="body-text">
-      Llevo la Reconstrucción Humana a congresos, universidades, empresas, ONG, fundaciones y
-      administraciones: conferencias, diálogos, mesas redondas y talleres sobre las pérdidas y las
-      transiciones que cambian a las personas, las comunidades y las organizaciones.
-    </p>
-    <ul class="ctas">
-      <li><a class="button-primary" href="#propuesta">Solicitar propuesta</a></li>
-    </ul>
+    <div class="intro-text">
+      <p class="label">Conferencias</p>
+      <h1 class="title">Pensamiento para comprender lo que nos transforma</h1>
+      <p class="body-text">
+        Llevo la Reconstrucción Humana a congresos, universidades, empresas, ONG, fundaciones y
+        administraciones: conferencias, diálogos, mesas redondas y talleres sobre las pérdidas y las
+        transiciones que cambian a las personas, las comunidades y las organizaciones.
+      </p>
+      <ul class="ctas">
+        <li><a class="button-primary" href="#propuesta">Solicitar propuesta</a></li>
+      </ul>
+    </div>
+    <Image
+      class="stage-photo"
+      src={onStage}
+      alt="Deissy Olarte en un atril, durante una de sus intervenciones"
+      widths={[360, 540, 720, 960]}
+      sizes="(min-width: 60rem) 28rem, 100vw"
+      loading="eager"
+    />
   </section>
 
   <section class="talks section" aria-labelledby="talks-title">
@@ -133,17 +145,28 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  /* The text beside a photo of her at a lectern, as Sobre mí sets her
+     portrait (below the text on a phone). */
   .intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    gap: 2.75rem;
+    max-width: 76rem;
+    margin-inline: auto;
     padding: clamp(3.5rem, 9vh, 5.5rem) var(--gutter) clamp(3rem, 7vh, 4.5rem);
-    text-align: center;
+    box-sizing: content-box;
+  }
+
+  @media (min-width: 60rem) {
+    .intro {
+      grid-template-columns: 1.3fr 1fr;
+      gap: clamp(3rem, 7vw, 6rem);
+      align-items: center;
+    }
   }
 
   .intro .title {
     max-width: 20ch;
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2.5rem, 5.5vw, 3.75rem);
     text-wrap: balance;
   }
 
@@ -151,9 +174,18 @@ const jsonLd = {
     max-width: 62ch;
   }
 
+  :global(.stage-photo) {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    justify-self: center;
+    border: 1px solid var(--rule-strong);
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 3rem var(--shadow);
+  }
+
   .ctas {
     display: flex;
-    justify-content: center;
     margin-top: 2.25rem;
     list-style: none;
   }
