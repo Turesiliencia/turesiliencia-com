@@ -1,6 +1,6 @@
 ---
 // The book, as on turesiliencia.org, in a band of its cover's green (`.dark`):
-// cover, title, a few lines from her own presentation of it (published with
+// the paperback standing in 3D (the .org shows its covers flat), title, a few lines from her own presentation of it (published with
 // the launch post), and the Amazon links.
 import { Image } from "astro:assets";
 import AmazonIcon from "./AmazonIcon.astro";
@@ -18,13 +18,19 @@ const Label = headingLevel;
 
 <section id={id} class="book section panel dark" aria-labelledby={id ? `${id}-title` : undefined}>
   <div class="inner">
-    <Image
-      class="cover"
-      src={cover}
-      alt={`Portada del libro «${book.title}», de ${book.author}`}
-      widths={[240, 360, 480, 640]}
-      sizes="(min-width: 52rem) 18rem, 14rem"
-    />
+    <div class="book3d">
+      <div class="book3d-body">
+        <span class="book3d-back" aria-hidden="true"></span>
+        <span class="book3d-pages" aria-hidden="true"></span>
+        <Image
+          class="cover"
+          src={cover}
+          alt={`Portada del libro «${book.title}», de ${book.author}`}
+          widths={[240, 360, 480, 640]}
+          sizes="(min-width: 52rem) 15rem, 12rem"
+        />
+      </div>
+    </div>
     <div class="text">
       <Label id={id ? `${id}-title` : undefined} class="label">Mi libro</Label>
       <p class="book-title"><cite>{book.title}</cite></p>
@@ -66,18 +72,78 @@ const Label = headingLevel;
     }
   }
 
-  :global(.book .cover) {
-    width: 100%;
-    max-width: 14rem;
-    height: auto;
-    border-radius: 0.375rem;
-    box-shadow: 0 1.5rem 3rem var(--shadow);
+  /* The paperback standing on the band, turned a little to show its fore
+     edge: the cover in front, the pages along its right side, the back
+     behind, and its shadow below. It stood in the home page's hero from
+     2026-11-15 to 2026-11-25. */
+  .book3d {
+    --thick: 1.6rem;
+
+    position: relative;
+    /* Keeps the shadow below (z-index: -1) above the band's own green. */
+    isolation: isolate;
+    width: min(12rem, 60%);
+    perspective: 1000px;
   }
 
   @media (min-width: 52rem) {
-    :global(.book .cover) {
-      max-width: none;
+    .book3d {
+      width: 15rem;
+      justify-self: center;
+      margin-right: var(--thick);
     }
+  }
+
+  .book3d::after {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: -6%;
+    bottom: -1.4rem;
+    z-index: -1;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--shadow), transparent);
+    filter: blur(4px);
+  }
+
+  .book3d-body {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    transform-style: preserve-3d;
+    transform: rotateY(-30deg) rotateX(2deg);
+  }
+
+  :global(.book .cover),
+  .book3d-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.15rem 0.3rem 0.3rem 0.15rem;
+  }
+
+  :global(.book .cover) {
+    width: 100%;
+    height: 100%;
+    transform: translateZ(calc(var(--thick) / 2));
+    box-shadow: inset 0.35rem 0 0.4rem -0.2rem rgb(0 0 0 / 0.35);
+  }
+
+  .book3d-back {
+    background: #323f34;
+    transform: translateZ(calc(var(--thick) / -2));
+    box-shadow: 1.5rem 1.5rem 2.5rem -0.5rem var(--shadow);
+  }
+
+  .book3d-pages {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: calc(100% - var(--thick) / 2);
+    width: var(--thick);
+    background:
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.06) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg, #e8e0cc, #f6f1e4 50%, #e3dac4);
+    transform: rotateY(90deg) translateZ(-0.12rem);
   }
 
   .text {
