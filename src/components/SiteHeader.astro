@@ -18,7 +18,7 @@ const { current } = Astro.props;
     <nav aria-label="Principal" class="nav">
       <ul>
         {
-          nav.map((item) => (
+          nav.filter((item) => !item.footerOnly).map((item) => (
             <li class:list={[{ "wide-only": item.wideOnly }]}>
               <a href={item.href} aria-current={item.href === current ? "page" : undefined}>
                 {item.label}

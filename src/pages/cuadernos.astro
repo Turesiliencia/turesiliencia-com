@@ -1,0 +1,332 @@
+---
+// Her collection of notebooks in PDF, based on her book (src/content/notebooks.ts).
+// Announced, not on sale yet: a notebook with a buyUrl gets a buy button, the
+// others say "Próximamente". The covers are drawn here, in the notebooks' colours.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { noticeHref, notebooks, steps } from "../content/notebooks";
+import { book, site } from "../content/site";
+
+const description =
+  "Cuadernos de Deissy Olarte para trabajar la Reconstrucción Humana por escrito: duelo migratorio, pérdida de estatus, identidad y rumbo profesional.";
+---
+
+<BaseLayout title="Cuadernos" description={description} current="/cuadernos/">
+  <section class="intro">
+    <p class="label">Cuadernos · Próximamente</p>
+    <h1 class="title">Escribir para reconstruirse</h1>
+    <p class="body-text">
+      Estoy preparando cinco cuadernos en PDF para trabajar, a tu ritmo, lo que una migración, una pérdida o
+      un cambio de lugar transforma. Nacen de mi libro, <a href="/#libro"><cite>{book.title}</cite></a>, y
+      llevan sus ideas a preguntas, ejercicios y decisiones concretas.
+    </p>
+  </section>
+
+  <section class="collection" aria-labelledby="collection-title">
+    <h2 id="collection-title" class="visually-hidden">Los cinco cuadernos</h2>
+    <ol class="notebooks">
+      {
+        notebooks.map((notebook, i) => (
+          <li class="notebook" id={notebook.id}>
+            <div class="cover-wrap" aria-hidden="true">
+              <div class="cover" style={`--cover: ${notebook.color}`}>
+                <span class="cover-number">{String(i + 1).padStart(2, "0")}</span>
+                <span class="cover-title">{notebook.title}</span>
+                <span class="cover-author">{site.name}</span>
+              </div>
+            </div>
+            <div class="notebook-text">
+              {notebook.complete && <p class="complete">El programa completo</p>}
+              <h3>{notebook.title}</h3>
+              <p class="subtitle">{notebook.subtitle}</p>
+              <p class="summary">{notebook.text}</p>
+              <p class="summary">{notebook.audience}</p>
+              <ul class="contents">
+                {notebook.contents.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              {notebook.buyUrl ? (
+                <a class="button-primary buy" href={notebook.buyUrl} rel="noopener">
+                  Comprar el cuaderno <span class="visually-hidden">{notebook.title}</span>
+                </a>
+              ) : (
+                <p class="soon">Próximamente</p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section panel" aria-labelledby="steps-title">
+    <div class="steps-inner">
+      <div>
+        <p class="label">Cómo se trabajan</p>
+        <h2 id="steps-title" class="title">De reconocerte a dar un paso</h2>
+        <p class="body-text">
+          Cada capítulo recorre cinco momentos. El diario va por otro camino: una entrada breve al día, con
+          una pregunta para escribir y un gesto posible.
+        </p>
+        <p class="body-text care">
+          Son materiales educativos y de reflexión. No son psicoterapia ni diagnóstico, ni prometen un
+          resultado. Si el malestar es intenso o no cede, busca atención profesional; ante un peligro
+          inmediato, llama a los servicios de emergencia.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="avisame" class="notice section" aria-labelledby="notice-title">
+    <p class="label">Próximamente</p>
+    <h2 id="notice-title" class="notice-title">¿Te aviso cuando estén?</h2>
+    <p class="body-text">Escríbeme y dime cuál te interesa: te respondo cuando puedas conseguirlo.</p>
+    <a class="button-primary notice-button" href={noticeHref}>
+      Avísame cuando estén
+      <span>{site.email}</span>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(3.5rem, 9vh, 5.5rem) var(--gutter) clamp(3rem, 7vh, 4.5rem);
+    text-align: center;
+  }
+
+  .intro .title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .intro .body-text {
+    max-width: 62ch;
+  }
+
+  .collection {
+    padding: 0 var(--gutter) clamp(4rem, 10vh, 6.5rem);
+  }
+
+  .notebooks {
+    display: grid;
+    gap: clamp(3.5rem, 8vh, 5rem) clamp(2.5rem, 5vw, 4.5rem);
+    max-width: 76rem;
+    margin-inline: auto;
+    list-style: none;
+  }
+
+  @media (min-width: 68rem) {
+    .notebooks {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .notebook {
+    display: grid;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (min-width: 36rem) {
+    .notebook {
+      grid-template-columns: 11rem 1fr;
+      gap: 2rem;
+    }
+  }
+
+  /* The covers: the page draws them, so the type inside scales with the
+     cover's own width (cqi), not the window's. */
+  .cover-wrap {
+    container-type: inline-size;
+    width: 11rem;
+  }
+
+  .cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.414;
+    padding: 9cqi;
+    overflow: hidden;
+    border-radius: 0.2rem 0.5rem 0.5rem 0.2rem;
+    background: var(--cover);
+    color: var(--cream);
+    box-shadow:
+      inset 0.3rem 0 0.35rem -0.2rem rgb(0 0 0 / 0.35),
+      0 1.25rem 2.25rem -1rem var(--shadow);
+  }
+
+  /* The open rings of the notebooks' own covers. */
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -12cqi;
+    right: -14cqi;
+    width: 62cqi;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 4cqi, var(--gold-300) 4cqi calc(4cqi + 1px));
+    opacity: 0.45;
+    mask: radial-gradient(closest-side, #000 98%, transparent);
+  }
+
+  .cover-number {
+    position: relative;
+    font: 600 7cqi / 1 var(--font-sans);
+    letter-spacing: 0.15em;
+    color: var(--gold-300);
+  }
+
+  .cover-title {
+    position: relative;
+    margin-top: 42cqi;
+    font: 500 11.5cqi / 1.12 var(--font-display);
+    text-wrap: balance;
+  }
+
+  .cover-author {
+    position: relative;
+    margin-top: auto;
+    font: italic 400 7.5cqi / 1 var(--font-display);
+  }
+
+  .complete {
+    margin-bottom: 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--detail);
+  }
+
+  .notebook h3 {
+    font: 400 clamp(1.6rem, 2.6vw, 1.95rem) / 1.15 var(--font-display);
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin-top: 0.6rem;
+    font: italic 400 1.125rem / 1.35 var(--font-display);
+    text-wrap: balance;
+    color: var(--accent);
+  }
+
+  .summary {
+    margin-top: 0.9rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+    color: var(--ink-soft);
+  }
+
+  .contents {
+    margin-top: 1rem;
+    list-style: none;
+  }
+
+  .contents li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .contents li + li {
+    margin-top: 0.35rem;
+  }
+
+  .contents li::before {
+    content: "";
+    position: absolute;
+    top: 0.75em;
+    left: 0;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .soon {
+    display: inline-block;
+    margin-top: 1.4rem;
+    padding: 0.35rem 0.95rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .buy {
+    margin-top: 1.4rem;
+  }
+
+  .steps-inner {
+    display: grid;
+    gap: 3rem;
+    max-width: 76rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 60rem) {
+    .steps-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 7vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  .care {
+    font-size: 0.9375rem;
+  }
+
+  .steps {
+    border-top: 1px solid var(--rule-strong);
+    list-style: none;
+  }
+
+  .steps li {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .steps h3 {
+    font: italic 400 1.45rem / 1.2 var(--font-display);
+    color: var(--ink);
+  }
+
+  .steps p {
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .notice-title {
+    margin-top: 1rem;
+    font: italic 400 clamp(2rem, 4vw, 2.75rem) / 1.15 var(--font-display);
+    color: var(--ink);
+  }
+
+  .notice-button {
+    margin-top: 2.25rem;
+  }
+</style>

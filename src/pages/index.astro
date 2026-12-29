@@ -133,6 +133,13 @@ const jsonLd = {
 
   <BookSection id="libro" />
 
+  <p class="notebooks-line">
+    Cinco cuadernos casi listos para llevar el libro a tu propia historia, por escrito.{" "}
+    <a class="arrow-link" href="/cuadernos/">
+      Conoce los cuadernos <span aria-hidden="true">→</span>
+    </a>
+  </p>
+
   {
     latest.length > 0 && (
       <section id="blog" class="blog section" aria-labelledby="blog-title">
@@ -449,6 +456,19 @@ const jsonLd = {
 
   .areas a:hover .arrow {
     transform: translateX(0.25rem);
+  }
+
+  /* Under the book: the notebooks that come from it. */
+
+  .notebooks-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    padding: 2.5rem var(--gutter) 0;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--ink-soft);
   }
 
   /* Latest posts */

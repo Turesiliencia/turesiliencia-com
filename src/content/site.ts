@@ -47,12 +47,14 @@ export const sessions = {
 
 // The pages and home-page sections linked from the header and the footer.
 // Six don't fit a phone's header: there it leaves out those marked
-// wideOnly, still in the footer and in the home page's own links.
+// wideOnly, still in the footer and in the home page's own links. Those marked
+// footerOnly are never in the header, which has no room for a seventh.
 export const nav = [
   { label: "Sobre mí", href: "/mihistoria/" },
   { label: "Conferencias", href: "/conferencias/" },
   { label: "Acompañamiento", href: "/servicios/" },
   { label: "Blog", href: "/miblog/" },
+  { label: "Cuadernos", href: "/cuadernos/", footerOnly: true },
   { label: "Mi libro", href: "/#libro", wideOnly: true },
   { label: "Contacto", href: "/#contacto", wideOnly: true },
 ];
